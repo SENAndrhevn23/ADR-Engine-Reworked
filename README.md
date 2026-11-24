@@ -51,6 +51,106 @@ Here is the complete list of names and versions throughout the project's develop
 
 ---
 
+## Building ADR Engine: Reworked
+
+ADR Engine: Reworked uses Haxe, Haxelib, and Lime.
+
+These instructions cover compiling the engine on Linux.
+
+### Requirements
+
+- Linux
+- Haxe 4.3.2
+- Haxelib
+- Git
+- Lime
+
+### Installing Dependencies
+
+Install the required Haxelib libraries:
+
+```bash
+haxelib install lime 8.1.2
+haxelib install openfl 9.3.3
+haxelib install flixel 5.6.1
+haxelib install flixel-addons 3.2.2
+haxelib install flixel-tools 1.5.1
+haxelib install flixel-ui 2.6.0
+haxelib install hxdiscord_rpc 1.2.4
+haxelib install hxCodec 3.0.2
+haxelib install hxcpp 4.3.2
+haxelib install tjson 1.4.0
+haxelib install SScript 25.0.0
+```
+
+Install the Git-based dependencies:
+
+```bash
+haxelib git flxanimate https://github.com/ShadowMario/flxanimate dev
+haxelib git linc_luajit https://github.com/nebulazorua/linc_luajit
+```
+
+### Selecting Compatible Versions
+
+If multiple versions of a library are installed, select the versions used by ADR Engine: Reworked.
+
+```bash
+haxelib set lime 8.1.2
+haxelib set openfl 9.3.3
+haxelib set flixel 5.6.1
+haxelib set flixel-addons 3.2.2
+haxelib set flixel-tools 1.5.1
+haxelib set flixel-ui 2.6.0
+haxelib set hxdiscord_rpc 1.2.4
+haxelib set tjson 1.4.0
+```
+
+Check the installed libraries:
+
+```bash
+haxelib list
+```
+
+### Compiling on Linux
+
+Navigate to the ADR Engine: Reworked source directory:
+
+```bash
+cd ADR-Engine-Reworked-main
+```
+
+Compile the engine:
+
+```bash
+lime build linux
+```
+
+The compiled game will be generated in the project's export directory.
+
+### Verified Haxelib Versions
+
+The following versions have been confirmed working with ADR Engine: Reworked:
+
+| Library | Version |
+|---|---|
+| Flixel Addons | 3.2.2 |
+| Flixel Tools | 1.5.1 |
+| Flixel UI | 2.6.0 |
+| Flixel | 5.6.1 |
+| FlxAnimate | ShadowMario Git `dev` branch |
+| hxCodec | 3.0.2 |
+| hxcpp | 4.3.2 |
+| hxdiscord_rpc | 1.2.4 |
+| Lime | 8.1.2 |
+| linc_luajit | Git |
+| OpenFL | 9.3.3 |
+| SScript | 25.0.0 |
+| TJSON | 1.4.0 |
+
+These versions are recommended to avoid compatibility issues during compilation.
+
+---
+
 ## Final Words
 
 Thank you to everyone who has supported ADR Engine throughout its development.
@@ -60,3 +160,4 @@ From ANJ Engine to ADR Engine: Reworked, this project has gone through many chan
 The original may be gone, but ADR Engine continues.
 
 **Welcome to ADR Engine: Reworked.**
+

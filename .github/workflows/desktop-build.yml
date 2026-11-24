@@ -12,58 +12,193 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: krdlab/setup-haxe@master
         with:
-          haxe-version: latest
-      - name: Install Dependencies & Haxelib
+          haxe-version: 4.3.2
+
+      - name: Install Linux Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libvlc-dev libvlccore-dev ffmpeg
+          sudo apt-get install -y libvlc-dev libvlccore-dev ffmpeg git
+
+      - name: Setup Haxelib
+        run: |
           haxelib setup ~/haxelib
-          haxelib install hxcpp --quiet
+
+      - name: Install Haxelib Dependencies
+        run: |
+          haxelib install lime 8.1.2
+          haxelib install openfl 9.3.3
+          haxelib install flixel 5.6.1
+          haxelib install flixel-addons 3.2.2
+          haxelib install flixel-tools 1.5.1
+          haxelib install flixel-ui 2.6.0
+          haxelib install hxdiscord_rpc 1.2.4
+          haxelib install hxCodec 3.0.2
+          haxelib install hxcpp 4.3.2
+          haxelib install tjson 1.4.0
+          haxelib install SScript 25.0.0
+
+          haxelib git flxanimate https://github.com/ShadowMario/flxanimate dev
+          haxelib git linc_luajit https://github.com/nebulazorua/linc_luajit
+
+      - name: Select Compatible Versions
+        run: |
+          haxelib set lime 8.1.2
+          haxelib set openfl 9.3.3
+          haxelib set flixel 5.6.1
+          haxelib set flixel-addons 3.2.2
+          haxelib set flixel-tools 1.5.1
+          haxelib set flixel-ui 2.6.0
+          haxelib set hxdiscord_rpc 1.2.4
+          haxelib set hxCodec 3.0.2
+          haxelib set hxcpp 4.3.2
+          haxelib set tjson 1.4.0
+
+      - name: Verify Dependencies
+        run: |
+          haxe --version
+          haxelib list
+
+      - name: Initialize Project
+        run: |
           haxe -cp ./setup -D analyzer-optimize -main Main --interp
-      - name: Compile
-        run: haxelib run lime build Project.xml linux --app-version="0.0.1"
+
+      - name: Compile Linux
+        run: |
+          haxelib run lime build Project.xml linux --app-version="0.0.1"
+
       - uses: actions/upload-artifact@v4
         with:
           name: ADR-Engine-Reworked_0.0.1_linux
           path: export/release/linux/bin
+          if-no-files-found: error
 
   buildWindows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: krdlab/setup-haxe@master
         with:
-          haxe-version: latest
-      - name: Install Haxelib
+          haxe-version: 4.3.2
+
+      - name: Setup Haxelib
         run: |
           haxelib setup C:/haxelib
-          haxelib install hxcpp --quiet
+
+      - name: Install Haxelib Dependencies
+        run: |
+          haxelib install lime 8.1.2
+          haxelib install openfl 9.3.3
+          haxelib install flixel 5.6.1
+          haxelib install flixel-addons 3.2.2
+          haxelib install flixel-tools 1.5.1
+          haxelib install flixel-ui 2.6.0
+          haxelib install hxdiscord_rpc 1.2.4
+          haxelib install hxCodec 3.0.2
+          haxelib install hxcpp 4.3.2
+          haxelib install tjson 1.4.0
+          haxelib install SScript 25.0.0
+
+          haxelib git flxanimate https://github.com/ShadowMario/flxanimate dev
+          haxelib git linc_luajit https://github.com/nebulazorua/linc_luajit
+
+      - name: Select Compatible Versions
+        run: |
+          haxelib set lime 8.1.2
+          haxelib set openfl 9.3.3
+          haxelib set flixel 5.6.1
+          haxelib set flixel-addons 3.2.2
+          haxelib set flixel-tools 1.5.1
+          haxelib set flixel-ui 2.6.0
+          haxelib set hxdiscord_rpc 1.2.4
+          haxelib set hxCodec 3.0.2
+          haxelib set hxcpp 4.3.2
+          haxelib set tjson 1.4.0
+
+      - name: Verify Dependencies
+        run: |
+          haxe --version
+          haxelib list
+
+      - name: Initialize Project
+        run: |
           haxe -cp ./setup -D analyzer-optimize -main Main --interp
-        shell: cmd
-      - name: Compile
-        run: haxelib run lime build Project.xml windows --app-version="0.0.1"
+
+      - name: Compile Windows
+        run: |
+          haxelib run lime build Project.xml windows --app-version="0.0.1"
+
       - uses: actions/upload-artifact@v4
         with:
           name: ADR-Engine-Reworked_0.0.1_windows
           path: export/release/windows/bin
+          if-no-files-found: error
 
   buildMac:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: krdlab/setup-haxe@master
         with:
-          haxe-version: latest
-      - name: Install Haxelib
+          haxe-version: 4.3.2
+
+      - name: Install macOS Dependencies
+        run: |
+          brew install ffmpeg
+
+      - name: Setup Haxelib
         run: |
           haxelib setup ~/haxelib
-          haxelib install hxcpp --quiet
+
+      - name: Install Haxelib Dependencies
+        run: |
+          haxelib install lime 8.1.2
+          haxelib install openfl 9.3.3
+          haxelib install flixel 5.6.1
+          haxelib install flixel-addons 3.2.2
+          haxelib install flixel-tools 1.5.1
+          haxelib install flixel-ui 2.6.0
+          haxelib install hxdiscord_rpc 1.2.4
+          haxelib install hxCodec 3.0.2
+          haxelib install hxcpp 4.3.2
+          haxelib install tjson 1.4.0
+          haxelib install SScript 25.0.0
+
+          haxelib git flxanimate https://github.com/ShadowMario/flxanimate dev
+          haxelib git linc_luajit https://github.com/nebulazorua/linc_luajit
+
+      - name: Select Compatible Versions
+        run: |
+          haxelib set lime 8.1.2
+          haxelib set openfl 9.3.3
+          haxelib set flixel 5.6.1
+          haxelib set flixel-addons 3.2.2
+          haxelib set flixel-tools 1.5.1
+          haxelib set flixel-ui 2.6.0
+          haxelib set hxdiscord_rpc 1.2.4
+          haxelib set hxCodec 3.0.2
+          haxelib set hxcpp 4.3.2
+          haxelib set tjson 1.4.0
+
+      - name: Verify Dependencies
+        run: |
+          haxe --version
+          haxelib list
+
+      - name: Initialize Project
+        run: |
           haxe -cp ./setup -D analyzer-optimize -main Main --interp
-      - name: Compile
-        run: haxelib run lime build Project.xml mac --app-version="0.0.1"
+
+      - name: Compile macOS
+        run: |
+          haxelib run lime build Project.xml mac --app-version="0.0.1"
+
       - uses: actions/upload-artifact@v4
         with:
           name: ADR-Engine-Reworked_0.0.1_macos
           path: export/release/macos/bin
+          if-no-files-found: error
