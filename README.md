@@ -122,7 +122,15 @@ cd ADR-Engine-Reworked-main
 Compile the engine:
 
 ```bash
+lime build windows
+```
+
+```bash
 lime build linux
+```
+
+```bash
+lime build macos
 ```
 
 The compiled game will be generated in the project's export directory.
